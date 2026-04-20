@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <title>Lovebirds Login</title>
+    <style>
+        body { margin:0; font-family:Arial, sans-serif; }
+        .container { display:flex; height:100vh; }
+
+        .left {
+            flex:1; background:#8fa98f; color:white;
+            display:flex; flex-direction:column;
+            justify-content:center; align-items:center;
+            padding:40px; text-align:center;
+        }
+        .left img { max-width:300px; margin-bottom:20px; border-radius:12px; }
+        .left p { max-width:300px; line-height:1.5; }
+
+        .right {
+            flex:1; background:#f9f9f9;
+            display:flex; justify-content:center; align-items:center;
+        }
+        .login-box {
+            width:320px; background:white; padding:40px;
+            border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        .login-box h1 {
+            font-family: 'Brush Script MT', cursive;
+            margin:0; color:#d14b6a; font-size:32px; text-align:center;
+        }
+        .login-box h2 {
+            font-size:18px; margin:15px 0 25px; color:#333; text-align:center;
+        }
+        .login-box input {
+            width:100%; padding:12px; margin:10px 0;
+            border:1px solid #ccc; border-radius:6px; font-size:14px;
+        }
+        .login-box a {
+            display:block; margin:10px 0; font-size:14px;
+            color:#0066cc; text-decoration:none; text-align:right;
+        }
+        /* Дугуй блок товч */
+        .login-box button {
+            width:100%; padding:14px;
+            background:#d14b6a; color:white;
+            border:none; border-radius:50px; /* дугуй болгож байна */
+            margin-top:15px; cursor:pointer; font-size:15px;
+            transition:0.3s;
+        }
+        .login-box button:hover { background:#b23c58; }
+        .google-btn { background:#4285f4; margin-top:10px; }
+        .signup { text-align:center; margin-top:20px; font-size:14px; }
+        .signup a { color:#d14b6a; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <img src="C:\Users\hosoo\Downloads\tsetseg.jpg" alt="Lovebirds Illustration">
+            <p>
+                Maecenas mattis egestas<br>
+                Erdum et malesuada fames ac ante ipsum primis in faucibus suspendisse porta.
+            </p>
+        </div>
+        <div class="right">
+            <div class="login-box">
+                <h1>Lovebirds</h1>
+                <h2>Welcome to Lovebirds</h2>
+                <form action="C:\Users\hosoo\OneDrive\web\nuur.html" method="get">
+                    <input type="text" name="username" placeholder="Username or Email" value="David Brooks">
+                    <input type="password" name="password" placeholder="Password" value="********">
+                    <a href="#">Forgot password?</a>
+                    <button type="submit">Sign in</button>
+                </form>
+                <button class="google-btn">Sign in with Google</button>
+                <div class="signup">
+                    New Lovebirds? <a href="#">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>                             

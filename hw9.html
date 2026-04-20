@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Шагай тоглоом</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f3f3f3;
+  text-align: center;
+}
+
+/* GAME BOX */
+.game-box {
+  background: #e6d8c3;
+  padding: 25px;
+  border-radius: 20px;
+  width: 650px;
+  margin: 30px auto;
+  border: 2px solid #d6b98c;
+}
+
+/* SHAGAI */
+.shagai-list {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.shagai {
+  width: 140px;
+  height: 140px;
+  background: white;
+  border-radius: 25px;
+  border: 3px solid orange;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 28px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* animation */
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.drop {
+  animation: drop 0.4s ease;
+}
+
+@keyframes drop {
+  0% { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+
+/* TRACK */
+.track {
+  width: 650px;
+  border-top: 2px dashed black;
+  margin: 40px auto;
+  position: relative;
+}
+
+/* START LABEL */
+.start-label {
+  position: absolute;
+  left: 0;
+  top: -45px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* FINISH */
+.finish {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  width: 12px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    45deg,
+    black,
+    black 5px,
+    white 5px,
+    white 10px
+  );
+}
+
+/* HORSE */
+.horse {
+  position: absolute;
+  left: 0;
+  top: -20px;
+  font-size: 30px;
+  transition: 0.5s;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.roll-btn { background: #ddd; }
+.reset-btn { background: #ffb3b3; }
+
+button:hover {
+  opacity: 0.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="game-box">
+  <h3>Шагай Орхих Уралдаан</h3>
+
+  <div id="shagai-list" class="shagai-list">
+    <div class="shagai">❔</div>
+    <div class="shagai">❔</div>
+    <div class="shagai">❔</div>
+    <div class="shagai">❔</div>
+  </div>
+
+  <div id="summary">🐎 0 морь</div>
+
+<button class="roll-btn" onclick="rollShagai()">🎲 Шагай орхих</button> <button class="reset-btn" onclick="resetGame()">🔁 Шинээр эхлэх</button>
+
+</div>
+
+<!-- 🟢 START LINE 1 -->
+
+<h3>Тоглогч 1</h3>
+<div class="track">
+  <div class="start-label">Эхлэх</div>
+  <div class="finish"></div>
+  <div id="horse1" class="horse">🐎</div>
+</div>
+
+<!-- 🟢 START LINE 2 -->
+
+<h3>Тоглогч 2</h3>
+<div class="track">
+  <div class="start-label">Эхлэх</div>
+  <div class="finish"></div>
+  <div id="horse2" class="horse">🐎</div>
+</div>
+
+<script>
+let pos1 = 0;
+let pos2 = 0;
+let turn = 1;
+let gameOver = false;
+
+function randomShagai() {
+  const types = ["mori", "honi", "temee", "yamaa"];
+  return types[Math.floor(Math.random() * 4)];
+}
+
+function getEmoji(type) {
+  switch(type) {
+    case "mori": return "🐎";
+    case "honi": return "🐑";
+    case "temee": return "🐫";
+    case "yamaa": return "🐐";
+  }
+}
+
+function rollShagai() {
+  if (gameOver) return;
+
+  let cards = document.querySelectorAll(".shagai");
+
+  cards.forEach(card => {
+    card.classList.remove("drop");
+    card.classList.add("spin");
+    card.innerText = "🎲";
+  });
+
+  setTimeout(() => {
+    let moriCount = 0;
+
+    cards.forEach(card => {
+      let result = randomShagai();
+
+      card.classList.remove("spin");
+      card.classList.add("drop");
+      card.innerText = getEmoji(result);
+
+      if (result === "mori") moriCount++;
+    });
+
+    document.getElementById("summary").innerText =
+      "🐎 " + moriCount + " морь";
+
+    moveHorse(moriCount);
+
+  }, 1200);
+}
+
+function moveHorse(steps) {
+  if (turn === 1) {
+    pos1 += steps * 60;
+    document.getElementById("horse1").style.left = pos1 + "px";
+    turn = 2;
+  } else {
+    pos2 += steps * 60;
+    document.getElementById("horse2").style.left = pos2 + "px";
+    turn = 1;
+  }
+
+  checkWinner();
+}
+
+function checkWinner() {
+  if (pos1 >= 600) {
+    alert("🏁 Тоглогч 1 яллаа!");
+    gameOver = true;
+  }
+  if (pos2 >= 600) {
+    alert("🏁 Тоглогч 2 яллаа!");
+    gameOver = true;
+  }
+}
+
+function resetGame() {
+  pos1 = 0;
+  pos2 = 0;
+  turn = 1;
+  gameOver = false;
+
+  document.getElementById("horse1").style.left = "0px";
+  document.getElementById("horse2").style.left = "0px";
+
+  document.getElementById("summary").innerText = "🐎 0 морь";
+
+  let cards = document.querySelectorAll(".shagai");
+  cards.forEach(card => {
+    card.classList.remove("spin", "drop");
+    card.innerText = "❔";
+  });
+}
+</script>
+
+</body>
+</html>

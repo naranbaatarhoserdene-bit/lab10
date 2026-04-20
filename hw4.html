@@ -1,0 +1,139 @@
+<html>
+<html lang="mn">
+<head>
+    <title>CSS Сурах - Жишээ</title>
+    <style>
+        /* ========== 1. MARGIN ========== */
+        /* margin ni blockin gadna tald zai gargana */
+        .margin1 {
+            margin: 50px; /* Гадна талаас 50px зай авна */
+            border: 2px solid rgb(78, 6, 79);
+            background: rgb(237, 157, 232);
+        }
+        
+        .margin2 {
+            margin: 10px; /* Гадна талаас 10px зай авна */
+            border: 2px solid rgb(9, 9, 108);
+            background: lightblue;
+        }
+        /* margin ихтэй блок том зайтай, багатай блок ойрхон байрлана */
+        
+        /* ========== 2. PADDING ========== */
+        .padding1 {
+            /* block dotor text bolon hureeni hoorondin zai */
+            padding: 40px; /* Дотор талаас 40px зай авна */
+            border: 2px solid green;
+            background: lightgreen;
+        }
+        
+        .padding2 {
+            /* px ni baga bga blhr zai ni mun adil baga */
+            padding: 5px; /* Дотор талаас 5px зай авна */
+            border: 2px solid orange;
+            background: lightyellow;
+        }
+        /* padding ихтэй блокийн текст хүрээнээс хол, багатай блок текст хүрээнд ойрхон */
+        
+        /* ========== 3. ALIGN ========== */
+        /* text iig ali hesgt baihig */
+        .left { text-align: left; } /* Зүүн тийш */
+        .center { text-align: center; } /* Төв рүү */
+        .right { text-align: right; } /* Баруун тийш */
+        
+        /* ========== 4. BORDER ========== */
+        .border-solid { border: 5px solid red; } /* Хатуу шугам */
+        .border-dotted { border: 5px dotted blue; } /* Цэгтэй шугам */
+        .border-dashed { border: 5px dashed green; } /* Тасархай шугам */
+        
+        /* ========== 5. OUTLINE ========== */
+        .outline1 {
+            border: 3px solid black;
+            outline: 5px solid red; /* Улаан тойм */
+            outline-offset: 5px; /* Хар хүрээнээс 5px зайтай тойм */
+        }
+        
+        /* ========== 6. OPACITY ========== */
+        /* ungunii tod budeg  */
+        .opacity100 { opacity: 1; background: rgb(47, 0, 255); } /* Бүрэн тод */
+        .opacity75 { opacity: 0.75; background: rgb(43, 0, 255); } /* Бага зэрэг тунгалаг */
+        .opacity50 { opacity: 0.5; background: rgb(43, 0, 255); } /* Хагас тунгалаг */
+        .opacity25 { opacity: 0.25; background: rgb(51, 0, 255); } /* Маш тунгалаг */
+        .opacity0 { opacity: 0; background: rgb(89, 0, 255); } /* Харагдахгүй */
+        
+        /* ========== 7. !IMPORTANT ========== */
+        .important-test {
+            color: blue; /* Энэ хөх байх ёстой */
+        }
+        
+        .important-test {
+            color: red !important; /* ГЭХДЭЭ !important-ээр улаан болгосон */
+            /* !important нь бусад бүх дүрмийг давамгайлна */
+        }
+    </style>
+</head>
+<body>
+    <h1> CSS Шинж чанарууд - Энгийн жишээ</h1>
+    
+    <!-- 1. MARGIN -->
+     <!-- blockiin gadna tald zai gargana -->
+    <h2>1. MARGIN (гадна зай)</h2>
+    <div class="margin1">Энэ блок margin: 50px-тэй (том зайтай)</div>
+    <div class="margin2">Энэ блок margin: 10px-тэй (жижиг зайтай)</div>
+    <p> Дээрх хоёр блок хоорондоо 10px зайтай, хаанаас ч 50px зайтай</p>
+    <hr>
+    
+    <!-- 2. PADDING -->
+     <!-- block bolon huree hoorond zai gargana -->
+    <h2>2. PADDING (дотор зай)</h2>
+    <div class="padding1">Энэ блок padding: 40px-тэй (текст хүрээнээс хол)</div>
+    <div class="padding2">Энэ блок padding: 5px-тэй (текст хүрээнд ойрхон)</div>
+    <hr>
+    
+    <!-- 3. ALIGN -->
+    <!-- left { text-align: left; }
+
+         center { text-align: center; }
+
+         right { text-align: right; } -->
+
+    <h2>3. ALIGN (текст зэрэгцүүлэлт)</h2>  
+    <!-- text iin bairlal -->
+    <div class="left">🔵 Зүүн тийш (left)</div>
+    <div class="center">🟢 Төв рүү (center)</div>
+    <div class="right">🔴 Баруун тийш (right)</div>
+    <hr>
+    
+    <!-- 4. BORDER -->
+    <h2>4. BORDER (хүрээ)</h2>
+    <!-- solid tasraltgui zuraas -->
+    <div class="border-solid">Хатуу border</div><br>
+    <!-- dotted tsegtei zuraas -->
+    <div class="border-dotted">Цэгтэй border</div><br>
+    <!-- dashed tasarhai zuras -->
+    <div class="border-dashed">Тасархай border</div>
+    <hr>
+    
+    <!-- 5. OUTLINE -->
+     <!--hureeni gadna tald nemelt hureer gargana-->
+    <h2>5. OUTLINE (тойм)</h2>
+    <div class="outline1">Энэ блок хар border-тэй, гадна нь улаан outline-тэй (5px зайтай)</div>
+    <p>→ Outline нь border-ийн гадна талд нэмэлт тойм зурна</p>
+    <hr>
+    
+    <!-- 6. OPACITY -->
+     <!-- ungunii tod budeg iig zaana -->
+    <h2>6. OPACITY (тунгалаг)</h2>
+    <div class="opacity100">100% тод</div><br>
+    <div class="opacity75">75% тод</div><br>
+    <div class="opacity50">50% тод</div><br>
+    <div class="opacity25">25% тод</div><br>
+    <div class="opacity0">0% тод (харагдахгүй)</div>
+    <hr>
+    
+    <!-- 7. !IMPORTANT -->
+     <!-- !important gesen ni huchintei baina -->
+    <h2>7. !IMPORTANT (албадах)</h2>
+    <div class="important-test">Энэ текст УЛААН байна (хөх байх ёстой байсан ч !important-ээр улаан болсон)</div>
+    <p>→ !important нь бусад дүрмийг "албадан" давамгайлна</p>
+</body>
+</html>

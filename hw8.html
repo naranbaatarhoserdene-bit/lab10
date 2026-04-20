@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хэрэглэгчийн бүртгэл</title>
+    <style>
+        :root {
+            --primary-blue: #64b5f6;
+            --light-bg: #eeeeee;
+            --border-color: #90caf9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 900px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* Форм хэсэг */
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 300px;
+        }
+
+        input {
+            background-color: var(--light-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            color: #666;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        button {
+            align-self: flex-end;
+            background-color: #d1e9ff;
+            border: 3px solid var(--primary-blue);
+            color: #333;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 10px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        /* Хүснэгт хэсэг */
+        .table-section {
+            flex-grow: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 3px solid var(--primary-blue);
+        }
+
+        th {
+            background-color: var(--light-bg);
+            border: 2px solid var(--primary-blue);
+            padding: 12px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        td {
+            border: 2px solid var(--primary-blue);
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            background-color: var(--light-bg);
+            height: 50px;
+        }
+
+        .col-id { width: 50px; }
+        .col-action { width: 80px; }
+
+        .delete-btn {
+            background-color: #ffcdd2;
+            border: 1px solid #ef9a9a;
+            color: #d32f2f;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .delete-btn:hover {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Хэрэглэгчийн бүртгэл</h1>
+        
+        <div class="main-content">
+            <!-- Зүүн талын оролтын хэсэг -->
+            <div class="form-section">
+                <input type="text" id="lastName" placeholder="Овог . . .">
+                <input type="text" id="firstName" placeholder="Нэр . . .">
+                <input type="number" id="age" placeholder="Нас . . .">
+                <button id="addBtn">Бүртгэх</button>
+            </div>
+
+            <!-- Баруун талын хүснэгтийн хэсэг -->
+            <div class="table-section">
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th class="col-id">№</th>
+                            <th>Овог</th>
+                            <th>Нэр</th>
+                            <th>Нас</th>
+                            <th class="col-action">Үйлдэл</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Жишээ өгөгдөл (зураг дээрхтэй ижил) -->
+                        <tr>
+                            <td>1</td>
+                            <td>БАТ</td>
+                            <td>БОЛД</td>
+                            <td>30</td>
+                            <td><button class="delete-btn" onclick="deleteRow(this)">×</button></td>
+                        </tr>
+                        <!-- Хоосон мөрүүд -->
+                        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const addButton = document.getElementById('addBtn');
+        const tableBody = document.getElementById('tableBody');
+        const lastNameInput = document.getElementById('lastName');
+        const firstNameInput = document.getElementById('firstName');
+        const ageInput = document.getElementById('age');
+
+        // Шинэ мөр нэмэх функц
+        addButton.addEventListener('click', () => {
+            const lastName = lastNameInput.value.trim().toUpperCase();
+            const firstName = firstNameInput.value.trim().toUpperCase();
+            const age = ageInput.value.trim();
+
+            if (lastName === "" || firstName === "" || age === "") {
+                alert("Бүх талбарыг бөглөнө үү!");
+                return;
+            }
+
+            // Хүснэгтийн одоогийн мөрийн тоог тоолох
+            const currentRows = tableBody.querySelectorAll('tr');
+            let rowCount = 0;
+            
+            // Зөвхөн өгөгдөлтэй мөрүүдийг тоолох (№ багана нь хоосон биш бол)
+            currentRows.forEach(row => {
+                if(row.cells[0].innerText !== "") rowCount++;
+            });
+
+            const newRowIndex = rowCount + 1;
+
+            // Шинэ мөр үүсгэх
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${newRowIndex}</td>
+                <td>${lastName}</td>
+                <td>${firstName}</td>
+                <td>${age}</td>
+                <td><button class="delete-btn" onclick="deleteRow(this)">×</button></td>
+            `
+
+            // Хэрэв хүснэгтэд хоосон мөр байгаа бол түүнийг солих эсвэл дээр нь нэмэх
+            // Энэ жишээнд бид шууд дээр нь нэмээд хоосон мөрүүдийг доош нь явуулна
+            tableBody.prepend(row);
+
+            // Оролтын талбаруудыг цэвэрлэх
+            lastNameInput.value = "";
+            firstNameInput.value = "";
+            ageInput.value = "";
+            
+            reorderNumbers();
+        });
+
+        // Мөр устгах функц
+        function deleteRow(btn) {
+            const row = btn.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+            reorderNumbers();
+        }
+
+        // Дугаарлалтыг шинэчлэх функц
+        function reorderNumbers() {
+            const rows = tableBody.querySelectorAll('tr');
+            let index = 1;
+            rows.forEach(row => {
+                if (row.cells[0].innerText !== "" || row.cells[1].innerText !== "") {
+                    row.cells[0].innerText = index++;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
